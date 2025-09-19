@@ -1,0 +1,195 @@
+/*=== CSS VARIABLES ===*/
+:root {
+   --primary-color: #4a90e2;
+   --secondary-color: #ffffff;
+   --background-color: #f4f4f9;
+   --text-color: #333333;
+   --card-background: #ffffff;
+   --card-border: #e0e0e0;
+   --border-radius: 8px;
+   --spacing-small: 8px;
+   --spacing-medium: 16px;
+   --spacing-large: 24px;
+   --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   --button-hover: #357abd;
+   --delete-hover: #c0392b;
+}
+
+/*=== GLOBAL STYLES ===*/
+* {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+   font-family: var(--font-family);
+}
+
+body {
+   background-color: var(--background-color);
+   color: var(--text-color);
+   line-height: 1.5;
+   padding: var(--spacing-large);
+}
+
+.container {
+   max-width: 800px;
+   margin: 0 auto;
+   background-color: var(--secondary-color);
+   padding: var(--spacing-large);
+   border-radius: var(--border-radius);
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/*=== HEADER ===*/
+h1 {
+   text-align: center;
+   margin-bottom: var(--spacing-large);
+   color: var(--primary-color);
+}
+
+/*=== FORM STYLES ===*/
+form {
+   display: flex;
+   flex-direction: column;
+   gap: var(--spacing-medium);
+   margin-bottom: var(--spacing-large);
+}
+
+input[type='text'],
+textarea {
+   padding: var(--spacing-medium);
+   border: 1px solid var(--card-border);
+   border-radius: var(--border-radius);
+   font-size: 1rem;
+   resize: vertical;
+}
+
+textarea {
+   min-height: 100px;
+}
+
+button[type='submit'] {
+   background-color: var(--primary-color);
+   color: var(--secondary-color);
+   border: none;
+   padding: var(--spacing-medium);
+   font-size: 1rem;
+   cursor: pointer;
+   border-radius: var(--border-radius);
+   transition: background-color 0.3s ease;
+}
+
+button[type='submit']:hover {
+   background-color: var(--button-hover);
+}
+
+/*=== NOTES LIST ===*/
+#notesList {
+   display: flex;
+   flex-direction: column;
+   gap: var(--spacing-medium);
+}
+
+.empty-msg {
+   display: none;
+   text-align: center;
+   color: #888888;
+   font-style: italic;
+}
+
+/*=== NOTE CARD ===*/
+.note-card {
+   position: relative;
+   background-color: var(--card-background);
+   border: 1px solid var(--card-border);
+   border-radius: var(--border-radius);
+   padding: var(--spacing-medium);
+   display: flex;
+   flex-direction: column;
+   gap: var(--spacing-small);
+   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.note-card h3 {
+   margin-bottom: var(--spacing-small);
+   color: var(--primary-color);
+}
+
+.note-card p {
+   white-space: pre-wrap;
+}
+
+/*=== TIMESTAMP ===*/
+.note-card small {
+   color: #888888;
+   font-size: 0.8rem;
+   margin-top: var(--spacing-small);
+   align-self: flex-end;
+}
+
+/*=== DELETE BUTTON ===*/
+.note-card button {
+   position: absolute;
+   top: var(--spacing-small);
+   right: var(--spacing-small);
+   background-color: #e74c3c;
+   color: var(--secondary-color);
+   border: none;
+   padding: 4px 8px;
+   font-size: 0.8rem;
+   cursor: pointer;
+   border-radius: var(--border-radius);
+   transition: background-color 0.3s ease;
+}
+
+.note-card button:hover {
+   background-color: var(--delete-hover);
+}
+
+/*=== RESPONSIVE STYLES ===*/
+@media (max-width: 768px) {
+   body {
+      padding: var(--spacing-medium);
+   }
+
+   .container {
+      padding: var(--spacing-medium);
+   }
+
+   form {
+      gap: var(--spacing-small);
+   }
+
+   input[type='text'],
+   textarea,
+   button[type='submit'] {
+      font-size: 0.9rem;
+   }
+
+   .note-card {
+      padding: var(--spacing-small);
+   }
+}
+
+@media (max-width: 480px) {
+   h1 {
+      font-size: 1.5rem;
+   }
+
+   .note-card h3 {
+      font-size: 1rem;
+   }
+
+   .note-card p {
+      font-size: 0.9rem;
+   }
+
+   .note-card button {
+      padding: 3px 6px;
+      font-size: 0.75rem;
+   }
+}
